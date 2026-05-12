@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Social Media</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(59, 130, 246, 0.25);
+      filter: blur(120px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .glow:nth-child(2) {
+      background: rgba(168, 85, 247, 0.25);
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(40px, -40px) scale(1.1);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      padding: 50px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 24px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .launch-btn {
+      border: none;
+      outline: none;
+      padding: 18px 38px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: white;
+      border-radius: 18px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45);
+    }
+
+    .launch-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 35px rgba(124, 58, 237, 0.6);
+    }
+
+    .launch-btn:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="glow"></div>
+
+  <div class="card">
+    <h1>School Social Media</h1>
+    <button class="launch-btn" onclick="launchSite()">
+      LAUNCH SCHOOL SOCIAL MEDIA
+    </button>
+  </div>
+
+  <script>
+    function launchSite() {
+      const url = 'https://engage.cloud.microsoft/';
+
+      // Force redirect of the top-level page even if embedded in iframe/embed
+      if (window.top) {
+        window.top.location.href = url;
+      } else {
+        window.location.href = url;
+      }
+    }
+  </script>
+</body>
+</html>
